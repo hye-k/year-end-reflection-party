@@ -2,7 +2,7 @@
 
 A simple static website for a year-end party with 8 freediving-club friends. Friends fill in forms; answers go to a Google Sheet. Simplicity is the key in the architecture (no router, no backend besides one Apps Script). It is custom-built instead of Google Forms so the design and delivery of the questions can be entertaining.
 
-Status: **deployed and live, friends are answering** at https://hye-k.github.io/year-end-reflection-party/ (repo `hye-k/year-end-reflection-party`, public).
+Status: **deployed and live; the answering phase is over and the results show is published** at https://hye-k.github.io/year-end-reflection-party/ (repo `hye-k/year-end-reflection-party`, public).
 - **2026 다이브 로그** (reflection): 13 required quests (ids in `app/src/core/content.ts`, wording in `app/src/content/ko.json`).
 - **2027 시즌 훈련표** (mandala, 9x9): a bonus stage, nothing required.
 - Flow: title (pick name) → quests → clear → mandala → done.
@@ -11,7 +11,8 @@ Status: **deployed and live, friends are answering** at https://hye-k.github.io/
 App-wide policies and decisions (scope, data and saving, input limits, access, design and copy, deploy and licences, usage events, award stats, results screen) are in **`docs/policies.md`**. Read it before changing behaviour it covers (UI look, button labels, character limits, saving, what is public).
 
 ## Architecture
-- `app/`: Vite + React 19 + TypeScript SPA; the screen is a state machine in `App.tsx`. Tests `npm test` (Vitest), lint `npx oxlint src`, types `npx tsc -b`. Folders (`core` pure logic, `data` Apps Script client and drafts, `ui`, `screens`, `content`) have short READMEs.
+- `app/`: Vite + React 19 + TypeScript SPA; the screen is a state machine in `App.tsx`. Tests `npm test` (Vitest), lint `npx oxlint src`, types `npx tsc -b`. Folders (`core` pure logic, `data` Apps Script client and drafts, `ui`, `screens`, `content`, `results`) have short READMEs.
+- Results show: `app/results.html` (second Vite entry, `src/results/`) shows the award show and answer boards from `public/results.enc.json`, an encrypted snapshot of the sheet (git-ignored, password typed in `npm run results:encrypt`, never stored). Plain data lives in git-ignored `app/results-data/` and must never go into `public/`. To refresh: re-read the sheet into `results-data/`, run `npm run results:encrypt`, then deploy.
 - `apps-script/Code.gs`: the only server, bound to the Google Sheet. The player allow-list is the sheet's `names` tab (column A from row 2, header in row 1, read on every request), so players are added or removed by editing the sheet. The tab must exist or the `names` request fails. Never rename a player (records are keyed by name).
 - Sheet tabs: `reflection`, `mandala`, `drafts`, `events` (usage log), `names`. A tab is created with its header on the first write: **delete a tab entirely to reset it; never leave an empty tab without its header row** (the first row would be written as header-less data, and `drafts` is read from row 2).
 - Character limits are constants at the top of `core/content.ts`; change them only there.
@@ -30,7 +31,7 @@ App-wide policies and decisions (scope, data and saving, input limits, access, d
 
 ## Open items
 - **Live data warning**: friends' answers are in the sheet. Do not rename or reorder quest ids, slot counts or the column layout (`core/serialize.ts` headers), and do not reset tabs, without first migrating the existing rows. A site redeploy is safe.
-- **Next: the results screen** (not built; design and provisional assumptions in `docs/policies.md`).
+- **Results show is built and deployed** at `/results.html` (2026-12-11). The live data is the 2026-12-11 snapshot; if friends edit more, refresh and redeploy.
 - The mandala form's events have not been checked in the real sheet (the reflection ones have).
 - `app/public/favicon.svg` is still the Vite template logo; replace it with an app icon.
 - Not done: i18n steps 2–3 (move UI strings into keys, add `en.json`).

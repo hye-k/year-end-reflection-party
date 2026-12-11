@@ -31,5 +31,7 @@ export default defineConfig(({ mode }) => {
   return {
     base,
     plugins: [react(), shareImage(siteUrl)],
+    // The results show is a second page; its data ships only as the password-encrypted public/results.enc.json.
+    build: { rollupOptions: { input: { main: 'index.html', results: 'results.html' } } },
   }
 })

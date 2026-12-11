@@ -1,0 +1,115 @@
+{
+  "awards": {
+    "slowStarter": {
+      "title": "열자마자 미룸상 / 가장 안 미룬 사람",
+      "panels": {
+        "slow": {
+          "title": "열자마자 미룸상",
+          "description": "링크를 열고 첫 글자를 쓰기까지 가장 오래 뜸을 들인 사람이에요."
+        },
+        "fast": {
+          "title": "가장 안 미룬 사람",
+          "description": "링크가 공유되자마자 가장 빨리 첫 제출을 해낸, 미룸이라곤 모르는 사람이에요."
+        }
+      }
+    },
+    "backAndForth": {
+      "title": "왔다갔다상",
+      "panels": {
+        "main": {
+          "description": "질문에 들어간 횟수로 셌을 때 질문 사이를 가장 많이 오간 사람이에요."
+        }
+      }
+    },
+    "owlLark": {
+      "title": "올빼미상 / 아침형상",
+      "panels": {
+        "owl": {
+          "title": "올빼미상",
+          "description": "활동 기록 중 새벽 0시부터 5시 사이의 비율이 가장 높은 사람이에요."
+        },
+        "lark": {
+          "title": "아침형상",
+          "description": "활동 기록 중 오전 6시부터 12시 사이의 비율이 가장 높은 사람이에요."
+        }
+      }
+    },
+    "quickClear": {
+      "title": "원샷 클리어상 / 속전속결상",
+      "panels": {
+        "oneShot": {
+          "title": "원샷 클리어상",
+          "description": "접속 한 번에 지우지도 않고 제출까지 쭉 끝낸 사람 중 제일 빨랐어요."
+        },
+        "speedrun": {
+          "title": "속전속결상",
+          "description": "회고와 만다라를 시작부터 둘 다 제출할 때까지 눈 깜짝할 새 끝냈어요."
+        }
+      }
+    },
+    "questDifficulty": {
+      "title": "가장 쉽게 / 어렵게 대답한 질문",
+      "panels": {
+        "easiest": {
+          "title": "가장 쉽게 대답한 질문",
+          "description": "넘긴 사람이 가장 적어서 다들 술술 답한 질문이에요."
+        },
+        "hardest": {
+          "title": "가장 어렵게 대답한 질문",
+          "description": "넘긴 사람이 가장 많아서 다들 한참 머뭇거린 질문이에요."
+        }
+      }
+    },
+    "longShortText": {
+      "title": "최장문상 / 최단문상",
+      "panels": {
+        "longest": {
+          "title": "최장문상",
+          "description": "13개 답을 합쳐 가장 길게 쓴 사람이에요."
+        },
+        "shortest": {
+          "title": "최단문상",
+          "description": "13개 답을 모두 채우고도 합계가 가장 짧은 사람이에요."
+        }
+      }
+    },
+    "bragMaster": {
+      "title": "자랑 장인상",
+      "panels": {
+        "main": {
+          "description": "자기 자랑 5칸의 글자 수를 합쳤을 때 가장 길게 채운 사람이에요."
+        }
+      }
+    },
+    "lastFixer": {
+      "title": "마지막까지 고친 사람상",
+      "panels": {
+        "main": {
+          "description": "제출한 뒤에도 다시 고쳐서 가장 늦게까지 제출 버튼을 누른 사람이에요."
+        }
+      }
+    },
+    "submitLast": {
+      "title": "제출 꼴찌상",
+      "panels": {
+        "main": {
+          "description": "링크를 공유한 뒤 가장 늦게 제출한 사람이에요. 아직 제출 중이면 더 앞 순위예요."
+        }
+      }
+    }
+  },
+  "chapters": [
+    {
+      "title": "2026 회고",
+      "subtitle": "13개 질문에 남긴 한 해의 기록"
+    },
+    {
+      "title": "깜짝 시상식",
+      "subtitle": "숨은 기록으로 뽑은 상을 발표해요"
+    },
+    {
+      "title": "2027 시즌 훈련표",
+      "subtitle": "내년을 위한 9x9 만다라"
+    }
+  ]
+}

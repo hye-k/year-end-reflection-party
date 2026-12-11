@@ -469,3 +469,17 @@ h1,
     animation: none !important;
   }
 }
+
+/* Scrollbar of a long answer on the phone results page: thin but visible, so readers can tell the text continues. */
+.answer-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--navy) transparent;
+}
+
+.answer-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.answer-scroll::-webkit-scrollbar-thumb {
+  background: var(--navy);
+}
